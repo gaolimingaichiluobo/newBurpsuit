@@ -1,0 +1,6 @@
+2025-07-23 10:01:06.187 [main] INFO  burp.utils.XmlToJsonConverter - 成功转换 1 个请求到JSON文件: D:\namespace\burpsuits\src\main\resources\request.json
+2025-07-23 10:09:55.174 [main] INFO  burp.utils.XmlToJsonConverter - 成功转换 1 个请求到JSON文件: D:\namespace\burpsuits\src\main\resources\request.json
+2025-07-23 10:10:01.722 [main] INFO  burp.utils.XmlToJsonConverter - 成功转换 1 个请求到JSON文件: D:\namespace\burpsuits\src\main\resources\request.json
+2025-07-23 10:12:18.626 [main] INFO  burp.utils.XmlToJsonConverter - 成功转换 1 个请求到JSON文件: D:\namespace\burpsuits\src\main\resources\request.json
+2025-07-23 10:13:41.295 [main] INFO  burp.utils.XmlToJsonConverter - 成功转换 1 个请求到JSON文件: D:\namespace\burpsuits\src\main\resources\request.json
+2025-07-23 10:13:48.313 [main] INFO  burp.utils.XmlToJsonConverter - 成功转换 1 个请求到JSON文件: D:\namespace\burpsuits\src\main\resources\request.json

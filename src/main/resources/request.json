@@ -1,0 +1,10 @@
+[
+	{
+		"id":1,
+		"url":"https://10.100.105.138:28443/ZFSoft_ChkProof/strategy-center/list?sys_code=netchk&selfHostId=",
+		"method":"POST",
+		"status":200,
+		"requestHeaders":"POST /ZFSoft_ChkProof/strategy-center/list?sys_code=netchk&selfHostId= HTTP/1.1\r\nHost: 10.100.105.138:28443\r\nUser-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:99.0) Gecko/20100101 Firefox/99.0\r\nAccept: application/json, text/plain, */*\r\nAccept-Language: en-US\r\nReferer: https://10.100.105.138:28443/ZFSoft_ChkProof/strategy-center/strategyCenter?menu_sys_skin=yangqi&sys_self_rel=,netchkforjava.S080001,&sys_code=itx&isFlash=false&_common_param_=&acc=baomi\r\nContent-Type: multipart/form-data; boundary=---------------------------230697285722620053721502019939\r\nContent-Length: 906\r\nOrigin: https://10.100.105.138:28443\r\nConnection: keep-alive\r\nCookie: JSESSIONID=7F1C53D18440EA16376610F0AF24257F; session_id=AE29042DCFCFD6C1E37121FE543DB58A\r\nSec-Fetch-Dest: empty\r\nSec-Fetch-Mode: cors\r\nSec-Fetch-Site: same-origin",
+		"requestBody":"-----------------------------230697285722620053721502019939\r\nContent-Disposition: form-data; name=\"page\"\r\n\r\n1\r\n-----------------------------230697285722620053721502019939\r\nContent-Disposition: form-data; name=\"rows\"\r\n\r\n10\r\n-----------------------------230697285722620053721502019939\r\nContent-Disposition: form-data; name=\"policyName\"\r\n\r\n\r\n-----------------------------230697285722620053721502019939\r\nContent-Disposition: form-data; name=\"policyCreator\"\r\n\r\n\r\n-----------------------------230697285722620053721502019939\r\nContent-Disposition: form-data; name=\"policyEnable\"\r\n\r\n\r\n-----------------------------230697285722620053721502019939\r\nContent-Disposition: form-data; name=\"orgId\"\r\n\r\n06A0F32D-7893-4E40-84C1-2F3DFE7E001C\r\n-----------------------------230697285722620053721502019939\r\nContent-Disposition: form-data; name=\"orderColumns\"\r\n\r\n[]\r\n-----------------------------230697285722620053721502019939--"
+	}
+]

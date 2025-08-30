@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JSON to JMeter Script Generator</title>
+    <style>
+        /* 内联所有样式，不依赖外部资源 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 2rem;
+            color: #333;
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #222;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 0 12px rgba(0,0,0,0.05);
+        }
+
+        textarea {
+            width: 100%;
+            height: 220px;
+            padding: 1rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            margin-bottom: 1rem;
+            resize: vertical;
+            background-color: #fefefe;
+        }
+
+        button {
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .output-label {
+            font-weight: 600;
+            margin-top: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        pre {
+            background: #f0f0f0;
+            padding: 1rem;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        /* 简单的代码高亮样式 */
+        .language-groovy {
+            color: #333;
+        }
+        
+        .language-groovy .keyword {
+            color: #0000ff;
+            font-weight: bold;
+        }
+        
+        .language-groovy .string {
+            color: #008000;
+        }
+        
+        .language-groovy .comment {
+            color: #808080;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🛠️ JSON to JMeter Script Generator</h1>
+    <h2>Paste your JSON below to generate Groovy + FastJSON script for JMeter</h2>
+
+    <label for="jsonInput" class="output-label">Input JSON:</label>
+    <textarea id="jsonInput" placeholder='Paste your JSON here...'>
+{
+  "user": {
+    "id": "${userId}",
+    "name": "Alice"
+  },
+  "items": [
+    { "code": "${item1}", "qty": 1 },
+    { "code": "${item2}", "qty": 2 }
+  ]
+}
+    </textarea>
+
+    <button onclick="generateScript()">🚀 Generate Script</button>
+
+    <label for="output" class="output-label">Generated Script:</label>
+    <pre><code id="output" class="language-groovy">// Script will appear here...</code></pre>
+</div>
+
+<script>
+    // 简单的代码高亮函数（不依赖外部库）
+    function highlightGroovy(code) {
+        return code
+            .replace(/\b(import|def|class|if|else|for|while|return|try|catch|finally|throw|new|static|public|private|protected|void|int|String|boolean|true|false|null)\b/g, '<span class="keyword">$1</span>')
+            .replace(/"([^"]*)"/g, '<span class="string">"$1"</span>')
+            .replace(/'([^']*)'/g, '<span class="string">\'$1\'</span>')
+            .replace(/\/\/(.*)$/gm, '<span class="comment">//$1</span>')
+            .replace(/\/\*([\s\S]*?)\*\//g, '<span class="comment">/*$1*/</span>');
+    }
+
+    function generateScript() {
+        const input = document.getElementById("jsonInput").value;
+        
+        try {
+            // 简单的客户端脚本生成（示例）
+            const script = generateGroovyScript(input);
+            const output = document.getElementById("output");
+            output.innerHTML = highlightGroovy(script);
+        } catch (err) {
+            document.getElementById("output").textContent = "Error: " + err.message;
+        }
+    }
+
+    function generateGroovyScript(jsonStr) {
+        // 简单的Groovy脚本生成逻辑
+        return `import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONObject;
+
+// 解析JSON
+String jsonStr = '''${jsonStr.replace(/'/g, "\\'")}''';
+JSONObject json = JSON.parseObject(jsonStr);
+
+// 提取变量
+String userId = json.getString("user.id");
+String userName = json.getString("user.name");
+
+// 处理数组
+JSONArray items = json.getJSONArray("items");
+for (int i = 0; i < items.size(); i++) {
+    JSONObject item = items.getJSONObject(i);
+    String code = item.getString("code");
+    int qty = item.getInteger("qty");
+    log.info("Item: " + code + ", Quantity: " + qty);
+}
+
+// 设置JMeter变量
+vars.put("userId", userId);
+vars.put("userName", userName);`;
+    }
+</script>
+</body>
+</html> 
